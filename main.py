@@ -25,7 +25,7 @@ import pandas as pd
 
 from data_generator import generate_sample_dataset
 from detector import detect
-from visualizer import plot_sensor_timeseries, plot_comparison
+from visualizer import plot_sensor_dashboard, plot_comparison_dashboard
 from logger_config import get_logger
 
 logger = get_logger(__name__)
@@ -123,13 +123,17 @@ def main() -> None:
     result = detect(df, contamination=args.contamination)
 
     # ── 可視化 ──
-    plot_sensor_timeseries(
+    plot_sensor_dashboard(
         result.df,
         result.thresholds,
         output_path=f'{args.output_dir}/sensor_timeseries.png'
     )
-    plot_comparison(
+    plot_comparison_dashboard(
         result.df,
+        precision_if=result.precision_if or 0,
+        recall_if=result.recall_if or 0,
+        precision_sigma=result.precision_sigma or 0,
+        recall_sigma=result.recall_sigma or 0,
         output_path=f'{args.output_dir}/comparison.png'
     )
 
